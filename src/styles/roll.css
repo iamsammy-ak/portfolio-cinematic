@@ -1,0 +1,519 @@
+/* Text that rolls over a held frame: the inventory, the catalogue, the about
+   copy and the end credits. It is ordinary document flow, so it is readable at
+   any length on any screen, and the frame behind it dims while it passes. */
+
+.roll {
+  position: relative;
+  z-index: 2;
+  padding: 55svh var(--gut) 34svh;
+}
+
+/* A block of the roll arrives as ONE event: a hairline of light is drawn across
+   its head, then everything in it rises together. */
+.reveal {
+  position: relative;
+}
+
+.reveal::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -22px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--amber) 18%, var(--amber-hot) 50%, var(--amber) 82%, transparent);
+  opacity: 0.6;
+}
+
+.js .reveal::before {
+  opacity: 0;
+  transform: scaleX(0);
+  transition: transform 1.2s var(--ease), opacity 1.2s ease;
+}
+
+.js .reveal.is-in::before {
+  opacity: 0.6;
+  transform: scaleX(1);
+}
+
+.js .reveal > * {
+  opacity: 0;
+  transform: translate3d(0, 30px, 0);
+  transition: opacity 1s var(--ease) 0.3s, transform 1.3s var(--ease) 0.3s;
+}
+
+.js .reveal.is-in > * {
+  opacity: 1;
+  transform: none;
+}
+
+.rollhead {
+  margin-bottom: clamp(22px, 3.4vh, 38px);
+}
+
+/* ---- act two: the inventory ------------------------------------------------ */
+
+.inventory {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.inventory + .inventory {
+  margin-top: 24svh;
+}
+
+.kitgrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(26px, 4vh, 44px) clamp(22px, 3vw, 46px);
+}
+
+.kitgrid--four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.kit {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.kit__title {
+  font: 500 11px/1.4 var(--f-mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.kit__items {
+  margin-top: 12px;
+  font-size: clamp(17px, 1.3vw, 19.5px);
+  line-height: 1.34;
+  color: var(--bone);
+}
+
+.kit__items li {
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(239, 231, 218, 0.07);
+}
+
+/* ---- act four: the catalogue ----------------------------------------------- */
+
+.catalogue {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.catalogue + .catalogue {
+  margin-top: 24svh;
+}
+
+.unilist {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(22px, 3.4vh, 36px) clamp(24px, 3.4vw, 54px);
+}
+
+.uni {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.uni__kind {
+  font: 400 10.5px/1.5 var(--f-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.uni__name {
+  margin-top: 8px;
+  font: 400 clamp(28px, 2.5vw, 38px) / 1 var(--f-display);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--bone);
+}
+
+.uni__text {
+  margin-top: 8px;
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--soft);
+}
+
+.uni__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 12px;
+  font: 500 10.5px/1.4 var(--f-mono);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.uni__tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  color: var(--amber-hot);
+}
+
+.uni__tech span + span::before {
+  content: '/';
+  margin: 0 0.7em;
+  color: var(--line);
+}
+
+.morelist {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 3vh, 30px) clamp(22px, 3vw, 46px);
+}
+
+.more {
+  padding-top: 12px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.more__name {
+  font: 400 clamp(23px, 1.9vw, 28px) / 1.05 var(--f-display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.more__name .extlink {
+  color: var(--bone);
+  text-decoration-color: transparent;
+  padding: 3px 0;
+}
+
+.more__name .extlink:hover {
+  color: var(--amber-hot);
+  text-decoration-color: var(--amber);
+}
+
+.more__name svg {
+  color: var(--amber);
+}
+
+.more__text {
+  margin-top: 6px;
+  font-size: 15.5px;
+  line-height: 1.45;
+  color: var(--soft);
+}
+
+/* ---- act five: about --------------------------------------------------------- */
+
+/* The copy starts inside the opening frame, beside the portrait, and rolls on. */
+.roll--about {
+  margin-top: -100vh;
+  margin-top: -100svh;
+  margin-left: 50vw;
+  padding: calc(var(--top) + 8svh) var(--gut) 30svh 0;
+}
+
+.about__intro {
+  min-height: calc(100svh - var(--top) - var(--bot) - 12svh);
+}
+
+.acthead--flow {
+  position: static;
+  max-width: none;
+}
+
+.about__text {
+  margin-top: clamp(20px, 3.6vh, 36px);
+  max-width: 62ch;
+  font-size: clamp(17px, 1.3vw, 19.5px);
+  line-height: 1.6;
+  color: var(--soft);
+}
+
+.about__text p + p {
+  margin-top: 1em;
+}
+
+.about__lead {
+  color: var(--bone);
+}
+
+.principles,
+.steps {
+  margin-top: 22svh;
+}
+
+.principles__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vh, 32px) clamp(22px, 2.6vw, 40px);
+}
+
+.principle {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.principle__title {
+  font: 400 clamp(27px, 2.3vw, 36px) / 1 var(--f-display);
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+  color: var(--amber-hot);
+}
+
+.principle__text {
+  margin-top: 8px;
+  font-size: 17px;
+  line-height: 1.48;
+  color: var(--soft);
+}
+
+.steps__list {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+
+.step {
+  display: grid;
+  grid-template-columns: clamp(54px, 5vw, 84px) minmax(0, 1fr);
+  gap: 2px 8px;
+  padding: 16px 0 17px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.step__n {
+  grid-row: 1 / span 2;
+  font: 400 clamp(40px, 3.8vw, 58px) / 0.86 var(--f-display);
+  letter-spacing: 0.02em;
+  color: var(--amber);
+}
+
+.step__title {
+  font: 400 clamp(25px, 2.1vw, 32px) / 1.02 var(--f-display);
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+  color: var(--bone);
+}
+
+.step__text {
+  font-size: 16.5px;
+  line-height: 1.48;
+  color: var(--soft);
+}
+
+/* ---- act six: credits and contact -------------------------------------------- */
+
+.roll--credits {
+  padding-top: 38svh;
+  padding-bottom: 0;
+  text-align: center;
+}
+
+.reveal.credits::before,
+.reveal.contact::before {
+  display: none;
+}
+
+.credits {
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+.credits + .credits {
+  margin-top: 16svh;
+}
+
+.credits__title {
+  margin-top: 18px;
+  font: 400 clamp(34px, 3.4vw, 50px) / 1 var(--f-display);
+  letter-spacing: 0.24em;
+  text-indent: 0.24em;
+  text-transform: uppercase;
+  color: var(--amber-hot);
+}
+
+.credits__list {
+  margin-top: clamp(22px, 4vh, 40px);
+}
+
+.credit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 clamp(16px, 2.4vw, 34px);
+  align-items: baseline;
+  padding: 11px 0;
+}
+
+.credit__role {
+  text-align: right;
+  font: 400 11px/1.5 var(--f-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.credit__role small {
+  display: block;
+  font-size: 10px;
+  color: #8d8271;
+}
+
+.credit__name {
+  text-align: left;
+  font-size: clamp(18px, 1.5vw, 22px);
+  line-height: 1.3;
+  color: var(--bone);
+}
+
+.credit__name small {
+  display: block;
+  font-size: 0.78em;
+  font-style: italic;
+  color: var(--soft);
+}
+
+/* The last frame: the wordmark returns and the contact row sits quietly under it. */
+.contact {
+  margin-top: 78svh;
+  padding-bottom: calc(var(--bot) + 6svh);
+}
+
+.contact__title {
+  font: 500 11px/1 var(--f-mono);
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.contact__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 clamp(8px, 2vw, 30px);
+  margin-top: 14px;
+}
+
+.contact__link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 10px 12px;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.contact__k {
+  font: 400 9.5px/1 var(--f-mono);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.contact__v {
+  font: italic 400 clamp(17px, 1.4vw, 20px) / 1.2 var(--f-serif);
+  color: var(--bone);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 2px;
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+
+.contact__v svg {
+  color: var(--amber);
+}
+
+.contact__link:hover .contact__v {
+  color: var(--amber-hot);
+  border-color: var(--amber-hot);
+}
+
+.colophon {
+  margin-top: 18px;
+  font: 400 10px/1.5 var(--f-mono);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---- narrower frames ----------------------------------------------------- */
+
+@media (max-width: 999px) {
+  .kitgrid,
+  .kitgrid--four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .morelist {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .roll--about {
+    margin-left: 0;
+    padding: 45svh var(--gut) 26svh;
+  }
+
+  .about__intro {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .roll {
+    padding-top: 48svh;
+  }
+
+  .roll--about {
+    padding-top: 45svh;
+  }
+
+  .roll--credits {
+    padding-top: 36svh;
+  }
+
+  .kitgrid,
+  .kitgrid--four,
+  .unilist,
+  .morelist,
+  .principles__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kitgrid,
+  .kitgrid--four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
+  }
+
+  .kit__items {
+    font-size: 15.5px;
+  }
+
+  .credit {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3px;
+    padding: 12px 0;
+  }
+
+  .credit__role,
+  .credit__name {
+    text-align: center;
+  }
+
+  .contact__row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 8px;
+  }
+
+  .contact__row li:first-child,
+  .contact__row li:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .contact {
+    margin-top: 70svh;
+  }
+}
